@@ -8,7 +8,7 @@
         <AssemblyBuildDirectory>$(UCDArchRoot)\UCDArch.ReferenceLinker\bin\$(Configuration)</AssemblyBuildDirectory>
         <!--<ReferenceBinDirectory>$(UCDArchRoot)\Bin</ReferenceBinDirectory>-->
         <ExternalReferenceBinDirectory>$(UCDArchRoot)\Build\Lib</ExternalReferenceBinDirectory>
-        <ILMergeExe>$(UCDArchRoot)\Build\ILMerge\ILMerge.exe</ILMergeExe>
+        <ILMergeExe>$(UCDArchRoot)\packages\ILMerge.3.0.41\tools\net452\ILMerge.exe</ILMergeExe>
         <ILMergeFileFinalName>UCDArch.dll</ILMergeFileFinalName>
     </PropertyGroup>
 
@@ -51,6 +51,6 @@
             <ILMergeItems Include="UCDArch.Core.dll UCDArch.Core.DataAnnotationsValidator.dll UCDArch.Data.dll UCDArch.Testing.dll UCDArch.Web.dll UCDArch.Web.Providers.dll" />
         </ItemGroup>
         <Message Text="ILMerging the UCDArch dlls in $(ArtifactDropDirectory)" />
-        <Exec Command="&quot;$(ILMergeExe)&quot; /targetplatform:&quot;v4, %ProgramFiles%\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0&quot; /lib:&quot;$(AssemblyBuildDirectory)&quot; /lib:&quot;$(ExternalReferenceBinDirectory)&quot; /keyfile:$(MSBuildProjectDirectory)\CAESDO.snk /out:$(ILMergeFileFinalName) %(ILMergeItems.FileName)%(ILMergeItems.Extension)" WorkingDirectory="$(ArtifactDropDirectory)" />
+        <Exec Command="&quot;$(ILMergeExe)&quot; /targetplatform:&quot;v4, $(UCDArchRoot)\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\.NETFramework\v4.8&quot; /lib:&quot;$(AssemblyBuildDirectory)&quot; /lib:&quot;$(ExternalReferenceBinDirectory)&quot; /keyfile:$(MSBuildProjectDirectory)\CAESDO.snk /out:$(ILMergeFileFinalName) %(ILMergeItems.FileName)%(ILMergeItems.Extension)" WorkingDirectory="$(ArtifactDropDirectory)" />
     </Target>
 </Project>
