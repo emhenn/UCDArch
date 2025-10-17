@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.Remoting.Messaging;
 using System.Web;
 using NHibernate;
@@ -78,6 +79,20 @@ namespace UCDArch.Data.NHibernate
         }
 
         /// <summary>
+        /// Allows you to set the interceptor which will be used in all subsequent sessions
+        /// </summary>
+        public void RegisterInterceptor(Func<ISessionFactory, IInterceptor> interceptorFactory)
+        {
+            Check.Require(interceptorFactory != null, "interceptorFactory may not be null");
+
+            // store the factory; build the concrete interceptor lazily when we open the first session
+            _interceptorFactory = interceptorFactory;
+
+            // clear any previously registered concrete interceptor so the factory wins
+            _registeredInterceptor = null;
+        }
+
+        /// <summary>
         /// Allows you to set the flush mode which will be used with all sessions
         /// </summary>
         public void SetFlushMode(FlushMode flushMode)
@@ -104,7 +119,19 @@ namespace UCDArch.Data.NHibernate
 
             if (session == null)
             {
-                session = interceptor != null ? sessionFactory.OpenSession(interceptor) : sessionFactory.OpenSession();
+                var effectiveInterceptor = interceptor;
+
+                if (_registeredInterceptor != null)
+                {
+                    effectiveInterceptor = _registeredInterceptor;
+                }
+                else if (_interceptorFactory != null)
+                {
+                    _registeredInterceptor = _interceptorFactory(sessionFactory);
+                    effectiveInterceptor = _registeredInterceptor;
+                }
+
+                session = interceptor != null ? sessionFactory.OpenSession(effectiveInterceptor) : sessionFactory.OpenSession();
 
                 session.FlushMode = _flushMode;
 
@@ -272,5 +299,6 @@ namespace UCDArch.Data.NHibernate
         private const string TRANSACTION_KEY = "CONTEXT_TRANSACTION";
         private const string SESSION_KEY = "CONTEXT_SESSION";
         private ISessionFactory sessionFactory;
+        private static Func<ISessionFactory, IInterceptor> _interceptorFactory;
     }
 }

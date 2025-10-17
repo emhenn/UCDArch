@@ -123,6 +123,7 @@
     <Compile Include="NHibernate\NHibernateSessionConfiguration.cs" />
     <Compile Include="NHibernate\NHibernateSessionManager.cs" />
     <Compile Include="NHibernate\Repository.cs" />
+    <Compile Include="NHibernate\TimestampTransientInterceptor.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
